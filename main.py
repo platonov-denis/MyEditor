@@ -300,7 +300,13 @@ class MainWindow(QMainWindow):
         self.gemini_key_input.setFont(QFont("Segoe UI", 9))
         self.gemini_key_input.setStyleSheet(self.get_input_style())
         self.gemini_key_input.setEchoMode(QLineEdit.Password)
-        self.gemini_key_input.setText("AIzaSyBaXTws3PtMB3uWDKEUcuRlb90ecnc6C2M")  # Встроенный ключ по умолчанию
+        # Подгружаем ключ из ~/.gemini_key или GEMINI_API_KEY
+        _gemini_key_file = os.path.expanduser("~/.gemini_key")
+        _gemini_default = (
+            os.environ.get("GEMINI_API_KEY")
+            or (open(_gemini_key_file).read().strip() if os.path.exists(_gemini_key_file) else "")
+        )
+        self.gemini_key_input.setText(_gemini_default)
         
         # OpenAI API Key
         self.openai_key_label = QLabel("OpenAI API Key:")

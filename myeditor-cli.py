@@ -26,10 +26,22 @@ from pathlib import Path
 
 # ── Ключи и пути ──────────────────────────────────────────────────────────────
 
-SCRIPT_DIR      = Path(__file__).parent
-PROMPTS_FILE    = SCRIPT_DIR / "prompts.json"
-OPENAI_KEY_FILE = Path.home() / ".openai_key"
-GEMINI_KEY      = "AIzaSyBaXTws3PtMB3uWDKEUcuRlb90ecnc6C2M"
+SCRIPT_DIR       = Path(__file__).parent
+PROMPTS_FILE     = SCRIPT_DIR / "prompts.json"
+OPENAI_KEY_FILE  = Path.home() / ".openai_key"
+GEMINI_KEY_FILE  = Path.home() / ".gemini_key"
+
+
+def get_gemini_key() -> str:
+    """Читает ключ Gemini из ~/.gemini_key или переменной окружения GEMINI_API_KEY."""
+    if "GEMINI_API_KEY" in os.environ:
+        return os.environ["GEMINI_API_KEY"]
+    if GEMINI_KEY_FILE.exists():
+        return GEMINI_KEY_FILE.read_text().strip()
+    raise RuntimeError(
+        "Gemini API key not found.\n"
+        "Положи ключ в ~/.gemini_key или задай переменную GEMINI_API_KEY."
+    )
 
 STYLE_MAP = {
     "balanced":    "Balanced and Detailed",
@@ -84,7 +96,7 @@ def split_into_chunks(text: str, chunk_size: int, min_chunk: int = 500) -> list[
 
 def process_gemini(text: str, prompt_template: str, model: str, chunk_size: int) -> str:
     import google.generativeai as genai
-    genai.configure(api_key=GEMINI_KEY)
+    genai.configure(api_key=get_gemini_key())
     ai_model = genai.GenerativeModel(model)
 
     chunks = split_into_chunks(text, chunk_size)
