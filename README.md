@@ -96,6 +96,12 @@ python main.py
 - `openai`
 - `python-dotenv`
 
+## Основа проекта
+
+Проект основан на [Youtube-playlist-to-formatted-text](https://github.com/Ebrizzzz/Youtube-playlist-to-formatted-text) by Ebrahim Golriz (MIT License).
+
+Доработки: добавлен CLI-интерфейс (`myeditor-cli.py`), стиль `clean` для очистки транскриптов от слов-паразитов, поддержка OpenAI API.
+
 ## Примечания
 
 - В репозитории есть несколько старых или промежуточных вариантов скрипта, например `_main.py` и другие похожие файлы. Актуальная точка входа сейчас: `main.py`.
