@@ -95,9 +95,8 @@ def split_into_chunks(text: str, chunk_size: int, min_chunk: int = 500) -> list[
 # ── Обработка через API ───────────────────────────────────────────────────────
 
 def process_gemini(text: str, prompt_template: str, model: str, chunk_size: int) -> str:
-    import google.generativeai as genai
-    genai.configure(api_key=get_gemini_key())
-    ai_model = genai.GenerativeModel(model)
+    from google import genai
+    client = genai.Client(api_key=get_gemini_key())
 
     chunks = split_into_chunks(text, chunk_size)
     parts = []
@@ -107,7 +106,7 @@ def process_gemini(text: str, prompt_template: str, model: str, chunk_size: int)
         log(f"  Gemini чанк {i+1}/{len(chunks)}...")
         ctx = f"Продолжение. Предыдущий ответ:\n{prev}\n\nНовый текст:\n" if prev else ""
         full_prompt = ctx + prompt_template.replace("[Language]", LANGUAGE) + "\n\n" + chunk
-        resp = ai_model.generate_content(full_prompt)
+        resp = client.models.generate_content(model=model, contents=full_prompt)
         parts.append(resp.text)
         prev = resp.text
 
