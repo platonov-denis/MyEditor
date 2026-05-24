@@ -1,0 +1,20 @@
+# Logs
+*.log
+ai_processing.log
+gemini_processing.log
+
+# Env
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# macOS
+.DS_Store
+
+# Старые версии скриптов (архив)
+_*.py
